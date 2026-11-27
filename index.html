@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 Years of Us ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #170b1e;
+    color: white;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero {
+    background: linear-gradient(135deg, #180b20, #762343, #250d2c);
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.glow {
+    color: #ffb4d0;
+    text-shadow: 0 0 20px #ff4d88;
+}
+
+button {
+    padding: 15px 30px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 40px;
+    background: #ff4d88;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ff80a8;
+}
+
+.card {
+    width: min(90%, 650px);
+    padding: 35px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid #ffffff33;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px #0005;
+    margin: 25px auto;
+}
+
+.hidden {
+    display: none;
+}
+
+.gallery {
+    width: min(100%, 850px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid #ffb4d0;
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+#letter {
+    white-space: pre-line;
+    text-align: left;
+    line-height: 2;
+    font-size: 18px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.fade {
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.counter {
+    font-size: 35px;
+    color: #ffb4d0;
+    margin: 25px 0;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #ffb4d0;
+}
+
+@media(max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 300px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<section class="hero">
+    <div class="fade">
+        <p>✨ A Beautiful Journey ✨</p>
+
+        <h1 class="glow">6 Years<br>Of Us ❤️</h1>
+
+        <h2>Happy Anniversary!</h2>
+
+        <p>
+            6 years, countless memories,<br>
+            one beautiful love story.
+        </p>
+
+        <button onclick="openSurprise()">
+            Open Your Surprise 💌
+        </button>
+    </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letterSection" class="hidden">
+    <h1 class="glow">Dear My Love ❤️</h1>
+
+    <div class="card">
+        <p id="letter"></p>
+    </div>
+
+    <button onclick="openMemories()">
+        Our Memories 📸
+    </button>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="memorySection" class="hidden">
+    <h1 class="glow">Our Beautiful Memories 🌹</h1>
+
+    <p>Every moment with you is special.</p>
+
+    <div class="gallery">
+
+        <img src="photo1.jpeg" alt="Our first memory">
+
+        <img src="photo2.jpeg" alt="Our special moment">
+
+        <img src="photo3.jpeg" alt="Our beautiful memories">
+
+        <img src="photo4.jpeg" alt="Together forever">
+
+    </div>
+
+    <button onclick="openFinal()">
+        One Last Surprise 💖
+    </button>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section id="finalSection" class="hidden">
+    <h1 class="glow">Six Years & Forever ❤️</h1>
+
+    <div class="card">
+
+        <h2>My Favourite Person</h2>
+
+        <p>
+            Six years ago, our story began.
+
+            Since then, we've shared beautiful
+            moments, grown together and made
+            memories that I will always treasure.
+
+            I don't need a perfect love story.
+
+            I just want our story,
+            with you beside me.
+
+            Today, tomorrow and always.
+
+            I choose you. ❤️
+        </p>
+
+        <div class="counter" id="daysTogether">
+            6 Years ❤️
+        </div>
+
+        <p>
+            Thank you for being my favourite
+            part of life.
+        </p>
+
+    </div>
+
+    <h2>Happy Anniversary! 💍</h2>
+
+    <p>Forever Yours ❤️</p>
+
+</section>
+
+<footer>
+    Made with endless love ❤️
+</footer>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// YOUR ANNIVERSARY DATE
+// Change this to your actual starting date.
+const anniversaryDate = new Date("2020-11-28T00:00:00");
+
+// LOVE LETTER
+const loveLetter = `My Love ❤️
+
+Can you believe it's been 6 years?
+
+Six years of love, laughter, memories,
+little arguments and endless conversations.
+
+We've grown together,
+learned together,
+and created a story that belongs only to us.
+
+If I could go back to the beginning,
+I would still choose you.
+
+Thank you for being part of my life.
+
+I hope our story never ends.
+
+Six years down, forever to go.
+
+Happy Anniversary, My Love! ❤️`;
+
+// OPEN FIRST SURPRISE
+function openSurprise() {
+
+    document.getElementById("letterSection")
+        .classList.remove("hidden");
+
+    document.getElementById("letterSection")
+        .scrollIntoView({behavior: "smooth"});
+
+    document.getElementById("music")
+        .play().catch(() => {});
+
+    typeLetter();
+}
+
+// TYPING ANIMATION
+let started = false;
+
+function typeLetter() {
+
+    if (started) return;
+
+    started = true;
+
+    let i = 0;
+
+    const output = document.getElementById("letter");
+
+    function typing() {
+
+        if (i < loveLetter.length) {
+
+            output.textContent += loveLetter.charAt(i);
+
+            i++;
+
+            setTimeout(typing, 45);
+        }
+    }
+
+    typing();
+}
+
+// SHOW MEMORIES
+function openMemories() {
+
+    document.getElementById("memorySection")
+        .classList.remove("hidden");
+
+    document.getElementById("memorySection")
+        .scrollIntoView({behavior: "smooth"});
+}
+
+// SHOW FINAL PAGE
+function openFinal() {
+
+    document.getElementById("finalSection")
+        .classList.remove("hidden");
+
+    document.getElementById("finalSection")
+        .scrollIntoView({behavior: "smooth"});
+}
+
+// FLOATING HEART ANIMATION
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["❤️", "💕", "💖", "💗", "🌹"];
+
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 450);
+
+// CALCULATE TOTAL DAYS
+function updateCounter() {
+
+    const now = new Date();
+
+    const difference = now - anniversaryDate;
+
+    const days = Math.max(
+        0,
+        Math.floor(difference / (1000 * 60 * 60 * 24))
+    );
+
+    document.getElementById("daysTogether").textContent =
+        days.toLocaleString() + " Days ❤️";
+}
+
+updateCounter();
+
+</script>
+
+</body>
+</html>
